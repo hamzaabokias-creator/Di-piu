@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="src/output.css" />
+    <link rel="stylesheet" href="css/extra.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <title>Di piu - Menu</title>
+  </head>
+  <body class="bg-[#1b120e] text-white font-sans">
+    <header class="page-hero">
+      <div class="page-hero__overlay"></div>
+      <div class="page-hero__inner">
+        <div class="topbar">
+          <a href="./index.html" class="pill-btn"> <i class="fa-solid fa-arrow-left back-icon"></i><span data-i18n="backHome">Home</span> </a>
+          <div class="topbar__right">
+            <button id="lang-toggle" type="button" class="pill-btn"><i class="fa-solid fa-globe"></i><span id="lang-label">العربية</span></button>
+            <a href="./cart.html" class="pill-btn pill-btn--accent" aria-label="Cart"> <i class="fa-solid fa-cart-shopping"></i><span class="badge" id="cart-count">0</span> </a>
+          </div>
+        </div>
+
+        <div class="title-row">
+          <span class="flag" data-flag="r"></span>
+          <h2 data-i18n="menuTitle">Dí piú MENU</h2>
+          <span class="flag" data-flag="l"></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="container-x" style="margin-top: 1.25rem">
+      <p class="font-bold" data-i18n="categories">the category ....</p>
+      <nav>
+        <ul id="category" class="flex gap-2 overflow-x-auto no-scrollbar py-3"></ul>
+      </nav>
+    </section>
+
+    <main class="mx-auto my-6 grid max-w-6xl grid-cols-2 gap-4 px-4 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 bg-white py-6 rounded-2xl shadow-md -mt-0.5"></main>
+
+    <footer class="page-footer">
+      <p class="page-footer__brand">Dí piú</p>
+      <p class="page-footer__sub">Café &amp; Lounge</p>
+    </footer>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/menu.js"></script>
+  </body>
+</html>

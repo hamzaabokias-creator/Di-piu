@@ -1,0 +1,27 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "coca-cola",
+      "name_ar": "كوكا كولا",
+      "tagline": "Bold, rich, aromatic.",
+      "tagline_ar": "قوي، غني، عطري.",
+      "descreption": "Rich espresso diluted with hot water.",
+      "descreption_ar": "إسبريسو غني مخفف بالماء الساخن.",
+      "Price": "20000",
+      "imgUrl": "./images/coldDrinks/cocacola.jfif"
+    },
+    {
+      "id": "2",
+      "name": "water melon juice",
+      "name_ar": "عصير بطيخ",
+      "tagline": "Bold, rich, aromatic.",
+      "tagline_ar": "قوي، غني، عطري.",
+      "descreption": "Rich espresso diluted with hot water.",
+      "descreption_ar": "إسبريسو غني مخفف بالماء الساخن.",
+      "Price": "20000",
+      "imgUrl": "./images/coldDrinks/watermelonjuice.jfif",
+      "images": ["./images/coldDrinks/watermelonjuice.jfif", "./images/coldDrinks/watermelonjuice-2.jpg"]
+    }
+  ]
+}

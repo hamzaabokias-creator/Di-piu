@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="src/output.css">
+    <link rel="stylesheet" href="css/extra.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Di piu - Cart</title>
+</head>
+<body class="bg-[#1b120e] text-white font-sans">
+    <header class="page-hero">
+      <div class="page-hero__overlay"></div>
+      <div class="page-hero__inner">
+        <div class="topbar">
+          <a href="./menu.html" class="pill-btn">
+            <i class="fa-solid fa-arrow-left back-icon"></i><span data-i18n="backMenu">Menu</span>
+          </a>
+          <div class="topbar__right">
+            <button id="lang-toggle" type="button" class="pill-btn">
+              <i class="fa-solid fa-globe"></i><span id="lang-label">العربية</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="title-row">
+          <span class="flag" data-flag="r"></span>
+          <h2 data-i18n="cartTitle">Dí piú CART</h2>
+          <span class="flag" data-flag="l"></span>
+        </div>
+        <p class="page-sub"><i class="fa-solid fa-cart-shopping"></i> <span id="items-count">0</span> <span data-i18n="items">items</span></p>
+      </div>
+    </header>
+
+    <main class="mx-auto my-6 max-w-3xl rounded-2xl bg-white p-4 shadow-md">
+      <div id="cart-empty" class="hidden py-10 text-center text-[#211108]">
+        <p class="text-5xl">🛒</p>
+        <p class="mt-3 font-serif text-xl font-bold" data-i18n="cartEmptyTitle">Your cart is empty</p>
+        <p class="mt-1 text-sm text-[#6e5848]" data-i18n="cartEmptyText">Add some delicious drinks first.</p>
+        <a href="./menu.html" class="mt-5 inline-block rounded-full bg-[#c85a22] px-6 py-2.5 font-bold text-white" data-i18n="browseMenu">Browse menu</a>
+      </div>
+
+      <div id="cart-items" class="flex flex-col gap-3"></div>
+
+      <div id="cart-summary" class="mt-5 hidden text-[#211108]">
+        <div class="flex flex-row-reverse items-center justify-between rounded-full border border-[#d9c3ae] bg-[#faf4ee] px-4 py-2 text-sm font-semibold">
+          <span id="total-old" class="text-[#6e5848]"></span>
+          <span id="total-new" class="font-bold text-[#9c4a1a]"></span>
+        </div>
+
+        <!-- اختيار الطاولة -->
+        <div style="margin-top:1.25rem">
+          <p class="font-bold"><i class="fa-solid fa-chair"></i> <span data-i18n="chooseTable">Choose your table</span></p>
+          <div id="table-grid" class="table-grid" style="margin-top:.6rem"></div>
+          <p id="table-error" class="form-error"></p>
+        </div>
+
+        <button id="whatsapp-btn" type="button" class="btn-wa" style="margin-top:.75rem">
+          <i class="fa-brands fa-whatsapp"></i><span data-i18n="orderWhatsapp">Order via WhatsApp</span>
+        </button>
+
+        <button id="clear-btn" type="button" class="mt-2 w-full rounded-full border border-[#ce2b37] py-2 text-sm font-semibold text-[#ce2b37] transition hover:bg-[#ce2b37] hover:text-white" data-i18n="clearCart">
+          Clear cart
+        </button>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <p class="page-footer__brand">Dí piú</p>
+      <p class="page-footer__sub">Café &amp; Lounge</p>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

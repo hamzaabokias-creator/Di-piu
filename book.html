@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="src/output.css">
+    <link rel="stylesheet" href="css/extra.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Di piu - Booking</title>
+</head>
+<body class="bg-[#1b120e] text-white font-sans">
+    <header class="page-hero">
+      <div class="page-hero__overlay"></div>
+      <div class="page-hero__inner">
+        <div class="topbar">
+          <a href="./index.html" class="pill-btn">
+            <i class="fa-solid fa-arrow-left back-icon"></i><span data-i18n="backHome">Home</span>
+          </a>
+          <div class="topbar__right">
+            <button id="lang-toggle" type="button" class="pill-btn">
+              <i class="fa-solid fa-globe"></i><span id="lang-label">العربية</span>
+            </button>
+            <a href="./cart.html" class="pill-btn pill-btn--accent" aria-label="Cart">
+              <i class="fa-solid fa-cart-shopping"></i><span class="badge" id="cart-count">0</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="title-row">
+          <span class="flag" data-flag="r"></span>
+          <h2 data-i18n="bookTitle">Dí piú BOOKING</h2>
+          <span class="flag" data-flag="l"></span>
+        </div>
+        <p class="page-sub"><i class="fa-regular fa-clock"></i> <span data-i18n="bookSub">Open daily 8am → 12am</span></p>
+      </div>
+    </header>
+
+    <main class="container-x narrow page-main">
+      <form id="book-form" class="card form-grid" novalidate>
+        <div class="field">
+          <label for="name" data-i18n="bookName">Your name</label>
+          <input id="name" type="text" autocomplete="name" data-i18n-placeholder="bookNamePh" placeholder="e.g. Ahmad">
+        </div>
+
+        <div class="field">
+          <label data-i18n="bookGuests">Number of guests</label>
+          <div class="stepper">
+            <button type="button" id="guests-minus" aria-label="-">−</button>
+            <output id="guests-value">2</output>
+            <button type="button" id="guests-plus" aria-label="+">+</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="date" data-i18n="bookDate">Date</label>
+            <input id="date" type="date">
+          </div>
+          <div class="field">
+            <label for="time" data-i18n="bookTime">Time</label>
+            <input id="time" type="time" min="08:00">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="notes" data-i18n="bookNotes">Notes (optional)</label>
+          <textarea id="notes" data-i18n-placeholder="bookNotesPh" placeholder="Birthday, window seat, ..."></textarea>
+        </div>
+
+        <div>
+          <p id="form-error" class="form-error"></p>
+          <button type="submit" class="btn-wa">
+            <i class="fa-brands fa-whatsapp"></i><span data-i18n="bookSend">Book via WhatsApp</span>
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <footer class="page-footer">
+      <p class="page-footer__brand">Dí piú</p>
+      <p class="page-footer__sub">Café &amp; Lounge</p>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/book.js"></script>
+</body>
+</html>

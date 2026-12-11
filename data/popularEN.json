@@ -1,0 +1,40 @@
+{
+  "mostPopular": [
+    {
+      "id": "1",
+      "name": "americano",
+      "name_ar": "أمريكانو",
+      "descreption": "A classic espresso-based coffee drink.",
+      "descreption_ar": "قهوة كلاسيكية على أساس الإسبريسو.",
+      "Price": "20000",
+      "imgUrl": "./images/popular/coffee.jfif"
+    },
+    {
+      "id": "2",
+      "name": "latte",
+      "name_ar": "لاتيه",
+      "descreption": "Smooth espresso with steamed milk.",
+      "descreption_ar": "إسبريسو ناعم مع حليب مبخّر.",
+      "Price": "25000",
+      "imgUrl": "./images/popular/icedCofee.jfif"
+    },
+    {
+      "id": "3",
+      "name": "cappuccino",
+      "name_ar": "كابتشينو",
+      "descreption": "Espresso topped with creamy milk foam.",
+      "descreption_ar": "إسبريسو مع رغوة حليب كريمية.",
+      "Price": "25000",
+      "imgUrl": "./images/popular/cappuccino.jpg"
+    },
+    {
+      "id": "4",
+      "name": "mocha",
+      "name_ar": "موكا",
+      "descreption": "Espresso, chocolate and steamed milk.",
+      "descreption_ar": "إسبريسو وشوكولا وحليب مبخّر.",
+      "Price": "30000",
+      "imgUrl": "./images/popular/mocha.webp"
+    }
+  ]
+}

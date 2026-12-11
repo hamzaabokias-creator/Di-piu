@@ -1,0 +1,15 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "americano",
+      "name_ar": "أمريكانو",
+      "tagline": "Bold, rich, aromatic.",
+      "tagline_ar": "قوي، غني، عطري.",
+      "descreption": "A classic espresso-based coffee drink.",
+      "descreption_ar": "قهوة كلاسيكية على أساس الإسبريسو.",
+      "Price": "20000",
+      "imgUrl": "./images/popular/coffee.jfif"
+    }
+  ]
+}

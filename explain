@@ -1,0 +1,52 @@
+في ملف product.js، أضف مفاتيح الأصناف نفسها داخل jsonSources (مثلاً "hot-drinks": "./data/hot-drinks.json") ليطابق category المرسل من الرابط عند النقر على أي منتج.
+ 
+
+the main json file object should look like this:
+{
+  "categories": [
+    {
+      "id": "hot-drinks",
+      "name": "Hot Drinks",
+      "file": "./data/hot-drinks.json"
+    },
+    {
+      "id": "desserts",
+      "name": "Desserts",
+      "file": "./data/desserts.json"
+    }
+  ]
+}
+
+each json file category should look like this:
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "americano",
+      "tagline": "Bold, rich, aromatic.",
+      "descreption": "Rich espresso diluted with hot water.",
+      "Price": "20000",
+      "imgUrl": "./images/drinks/americano.jpg",
+      "images": [
+        "./images/drinks/americano.jpg",
+        "./images/drinks/americano-2.jpg"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "latte",
+      "tagline": "Smooth, creamy, perfect.",
+      "descreption": "Espresso with steamed milk and light foam.",
+      "Price": "25000",
+      "imgUrl": "./images/drinks/latte.jpg"
+    },
+    {
+      "id": 3,
+      "name": "cappuccino",
+      "tagline": "Velvety foam & espresso.",
+      "descreption": "Equal parts espresso, steamed milk, and foam.",
+      "Price": "25000",
+      "imgUrl": "./images/drinks/cappuccino.jpg"
+    }
+  ]
+}

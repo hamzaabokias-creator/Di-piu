@@ -1,0 +1,341 @@
+/* ===== عام ===== */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.container-x {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+.narrow {
+  max-width: 40rem;
+}
+.page-main {
+  margin: 1.5rem auto;
+}
+
+/* ===== أزرار موحّدة (لغة / سلة / رجوع) ===== */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(27, 18, 14, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+.pill-btn:hover {
+  background: #c85a22;
+  border-color: #c85a22;
+  transform: translateY(-1px);
+}
+.pill-btn--accent {
+  background: #c85a22;
+  border-color: #c85a22;
+}
+.pill-btn--accent:hover {
+  background: #a8481a;
+  border-color: #a8481a;
+}
+.pill-btn i {
+  font-size: 0.95rem;
+}
+[dir="rtl"] .back-icon {
+  transform: scaleX(-1);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.35rem;
+  border-radius: 9999px;
+  background: #fff;
+  color: #9c4a1a;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+/* ===== هيدر الصفحات الداخلية (بصورة الهيرو) ===== */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  background: url("../images/hero.jpg") center / cover no-repeat;
+  border-bottom-left-radius: 2rem;
+  border-bottom-right-radius: 2rem;
+}
+.page-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(20, 12, 8, 0.88), rgba(20, 12, 8, 0.72) 60%, rgba(27, 18, 14, 0.95));
+}
+.page-hero__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 1.4rem;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.title-row h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #fff;
+}
+.flag svg {
+  display: block;
+  height: 2.4rem;
+  width: 5.5rem;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+.page-sub {
+  text-align: center;
+  color: #e8c3a6;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-top: 0.4rem;
+}
+@media (min-width: 640px) {
+  .title-row h2 {
+    font-size: 1.75rem;
+  }
+  .flag svg {
+    height: 2.75rem;
+    width: 9rem;
+  }
+}
+
+/* ===== فوتر الصفحات الداخلية ===== */
+.page-footer {
+  position: relative;
+  overflow: hidden;
+  margin-top: 2rem;
+  padding: 1.75rem 1rem;
+  background: #211108;
+  text-align: center;
+}
+.page-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../images/footer2.jpg") right bottom / cover no-repeat;
+  opacity: 0.4;
+}
+.page-footer > * {
+  position: relative;
+}
+.page-footer__brand {
+  font-family: Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+}
+.page-footer__sub {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #e6cbb5;
+}
+
+/* ===== أزرار الأقسام بالرئيسية ===== */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(27, 18, 14, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.2s;
+}
+.chip:hover {
+  background: #c85a22;
+  border-color: #c85a22;
+  transform: translateY(-1px);
+}
+.chip--primary {
+  background: #c85a22;
+  border-color: #c85a22;
+}
+
+/* ===== الفورم (حجز) ===== */
+.card {
+  background: #faf4ee;
+  color: #211108;
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+.form-grid {
+  display: grid;
+  gap: 1rem;
+}
+.field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #211108;
+}
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #d9c3ae;
+  border-radius: 0.9rem;
+  background: #fff;
+  color: #211108;
+  font-size: 0.95rem;
+  outline: none;
+  transition: 0.2s;
+  color-scheme: light;
+  font-family: inherit;
+}
+.field input:focus,
+.field textarea:focus {
+  border-color: #c85a22;
+  box-shadow: 0 0 0 3px rgba(200, 90, 34, 0.2);
+}
+.field textarea {
+  resize: vertical;
+  min-height: 5.5rem;
+}
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem;
+  border: 1px solid #d9c3ae;
+  border-radius: 0.9rem;
+  background: #fff;
+}
+.stepper button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: #faf4ee;
+  color: #211108;
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.stepper button:hover {
+  background: #c85a22;
+  color: #fff;
+}
+.stepper output {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.btn-wa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.9rem;
+  border: 0;
+  border-radius: 9999px;
+  background: #009246;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 146, 70, 0.35);
+  transition: 0.2s;
+}
+.btn-wa:hover {
+  background: #006837;
+}
+.form-error {
+  min-height: 1.25rem;
+  margin-top: 0.35rem;
+  color: #ce2b37;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ===== اختيار الطاولة (السلة) ===== */
+.table-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr));
+  gap: 0.5rem;
+}
+.table-chip {
+  height: 2.75rem;
+  border: 1px solid #d9c3ae;
+  border-radius: 0.9rem;
+  background: #fff;
+  color: #211108;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.table-chip:hover {
+  border-color: #c85a22;
+}
+.table-chip.is-active {
+  background: #c85a22;
+  border-color: #c85a22;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(200, 90, 34, 0.4);
+}
