@@ -7,7 +7,6 @@ const categoryCache = {};
 let activeRequest = null;
 
 const INACTIVE_CAT_CLASS = "shrink-0 cursor-pointer rounded-full border border-[#d9c3ae]/40 bg-[#2b1b14] px-4 py-1.5 text-xs font-semibold text-[#f7ede2] transition hover:bg-[#3b251b] sm:text-sm";
-
 const ACTIVE_CAT_CLASS = "shrink-0 cursor-pointer rounded-full border border-[#c85a22] bg-[#c85a22] px-4 py-1.5 text-xs font-bold text-white shadow transition sm:text-sm";
 
 function extractProductsArray(rawData) {
@@ -39,59 +38,6 @@ function setActiveButton(selectedBtn) {
   }
 }
 
-function createProductCard(product, categoryKey) {
-  const oldPrice = Number(product.Price) || 0;
-  const newPrice = oldPrice / 100;
-  const descText = i18n.pick(product, "descreption") || product.description || "";
-  const productId = product.id;
-
-  const card = document.createElement("div");
-  card.className = "product cursor-pointer overflow-hidden rounded-2xl border border-[#e7d8c9] bg-[#faf4ee] text-[#211108] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md";
-
-  const img = document.createElement("img");
-  img.src = product.imgUrl;
-  img.alt = i18n.pick(product, "name") || "Product";
-  img.className = "h-44 w-full object-cover";
-
-  const body = document.createElement("div");
-  body.className = "p-4 text-center";
-
-  const title = document.createElement("h3");
-  title.className = "font-serif text-lg font-bold capitalize text-[#211108]";
-  title.textContent = i18n.pick(product, "name");
-
-  const desc = document.createElement("p");
-  desc.className = "mt-1 min-h-5 text-xs text-[#6e5848]";
-  desc.textContent = descText;
-
-  const priceRow = document.createElement("div");
-  priceRow.className = "mt-4 flex flex-row-reverse items-center justify-between rounded-full border border-[#d9c3ae] bg-white/80 px-3.5 py-1 text-xs font-semibold";
-
-  const oldPriceEl = document.createElement("span");
-  oldPriceEl.className = "text-[12px] text-[#6e5848]";
-  oldPriceEl.textContent = `${oldPrice.toLocaleString()} ${i18n.t("old")}`;
-
-  const newPriceEl = document.createElement("span");
-  newPriceEl.className = "text-[10px] font-bold text-[#9c4a1a]";
-  newPriceEl.textContent = ` ${newPrice.toLocaleString()} ${i18n.t("new")} `;
-
-  priceRow.appendChild(oldPriceEl);
-  priceRow.appendChild(newPriceEl);
-
-  body.appendChild(title);
-  body.appendChild(desc);
-  body.appendChild(priceRow);
-
-  card.appendChild(img);
-  card.appendChild(body);
-
-  card.addEventListener("click", function () {
-    window.location.href = `./product.html?category=${encodeURIComponent(categoryKey)}&id=${encodeURIComponent(productId)}`;
-  });
-
-  return card;
-}
-
 function renderProducts(products, categoryKey) {
   mainContainer.innerHTML = "";
 
@@ -104,7 +50,7 @@ function renderProducts(products, categoryKey) {
   }
 
   products.forEach((product) => {
-    mainContainer.appendChild(createProductCard(product, categoryKey));
+    mainContainer.appendChild(UI.productCard(product, categoryKey));
   });
 }
 
@@ -199,15 +145,3 @@ function initMenu() {
 }
 
 initMenu();
-
-// عداد السلة على الزر
-(function () {
-  const badge = document.getElementById("cart-count");
-  if (!badge) return;
-  try {
-    const cart = JSON.parse(localStorage.getItem("dipiu_cart") || "[]");
-    badge.textContent = cart.reduce((sum, item) => sum + Number(item.qty || 1), 0);
-  } catch (e) {
-    badge.textContent = 0;
-  }
-})();

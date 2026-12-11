@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="src/output.css">
+    <link rel="stylesheet" href="css/extra.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Di piu - Events</title>
+</head>
+<body class="bg-[#1b120e] text-white font-sans">
+    <header class="page-hero">
+      <div class="page-hero__overlay"></div>
+      <div class="page-hero__inner">
+        <div class="topbar">
+          <a href="./index.html" class="pill-btn">
+            <i class="fa-solid fa-arrow-left back-icon"></i><span data-i18n="backHome">Home</span>
+          </a>
+          <div class="topbar__right">
+            <button id="lang-toggle" type="button" class="pill-btn">
+              <i class="fa-solid fa-globe"></i><span id="lang-label">العربية</span>
+            </button>
+            <a href="./cart.html" class="pill-btn pill-btn--accent" aria-label="Cart">
+              <i class="fa-solid fa-cart-shopping"></i><span class="badge" id="cart-count">0</span>
+            </a>
+            <button type="button" class="pill-btn pill-btn--icon" data-open-drawer data-i18n-aria="openMenu" aria-label="Menu">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="title-row">
+          <span class="flag" data-flag="r"></span>
+          <h2 data-i18n="eventsTitle">Dí piú EVENTS</h2>
+          <span class="flag" data-flag="l"></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container-x narrow page-main">
+
+      <!-- ================================================== -->
+      <!-- ✏️ مكان الفعاليات: عدّل js/events.js (المصفوفة EVENTS) -->
+      <!-- أو اكتب HTML الخاص فيك جوّا هالـ section              -->
+      <!-- ================================================== -->
+      <section id="events-list" class="events-list"></section>
+      <!-- ================== نهاية مكان الفعاليات ================== -->
+
+      <!-- رسالة "ما في فعاليات" (بتختفي أوتوماتيك إذا ضفت فعاليات) -->
+      <div id="events-empty" class="card empty-state">
+        <i class="fa-solid fa-champagne-glasses big"></i>
+        <h3 data-i18n="eventsEmptyTitle">No events right now</h3>
+        <p data-i18n="eventsEmptyText">We're planning something special. Check back soon!</p>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/events.js"></script>
+</body>
+</html>

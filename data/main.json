@@ -1,6 +1,7 @@
 {
   "categories": [
     { "id": "hot-drinks", "name": "Hot Drinks", "name_ar": "مشروبات ساخنة", "file": "./data/hot-drinks.json" },
+    { "id": "cold-drinks", "name": "Cold Drinks", "name_ar": "مشروبات باردة", "file": "./data/cold-drinks.json" },
     { "id": "cold-drinks", "name": "Cold Drinks", "name_ar": "مشروبات باردة", "file": "./data/cold-drinks.json" }
   ]
 }

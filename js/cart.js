@@ -183,7 +183,7 @@ function renderCart() {
 
   const totalItems = cart.reduce((sum, item) => sum + Number(item.qty || 1), 0);
   itemsCountEl.textContent = totalItems;
-
+  if (window.UI) UI.refreshBadges();
   if (!cart.length) {
     emptyEl.classList.remove("hidden");
     summaryEl.classList.add("hidden");

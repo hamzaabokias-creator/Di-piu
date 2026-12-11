@@ -15,19 +15,24 @@
 
       <div class="relative z-10 mx-auto flex min-h-[20vh] max-w-6xl flex-col justify-between px-4 py-5 md:min-h-[85vh] md:px-8">
         <!-- الشريط العلوي -->
-        <nav class="flex items-center justify-between gap-3 border-b border-white/15 pb-4">
+        <nav class="flex items-center justify-between gap-2 border-b border-white/15 pb-4">
           <button id="lang-toggle" type="button" class="pill-btn">
             <i class="fa-solid fa-globe"></i><span id="lang-label">العربية</span>
           </button>
 
-          <a href="#" class="flex flex-col items-center leading-tight">
+          <a href="./index.html" class="flex flex-col items-center leading-tight">
             <span class="font-serif text-xl font-bold tracking-wide text-white md:text-2xl">Di Più</span>
             <span class="text-[9px] tracking-[0.25em] text-[#e6cbb5] uppercase">Café & Lounge</span>
           </a>
 
-          <a href="./cart.html" class="pill-btn pill-btn--accent" aria-label="Cart">
-            <i class="fa-solid fa-cart-shopping"></i><span class="badge" id="cart-count">0</span>
-          </a>
+          <div class="topbar__right">
+            <a href="./cart.html" class="pill-btn pill-btn--accent" aria-label="Cart">
+              <i class="fa-solid fa-cart-shopping"></i><span class="badge" id="cart-count">0</span>
+            </a>
+            <button type="button" class="pill-btn pill-btn--icon" data-open-drawer data-i18n-aria="openMenu" aria-label="Menu">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+          </div>
         </nav>
 
         <!-- نص الهيرو -->
@@ -48,76 +53,25 @@
 
         <!-- أزرار الأقسام -->
         <div class="hero-actions">
-          <a href="./menu.html" class="chip chip--primary"><i class="fa-solid fa-mug-hot"></i><span data-i18n="menu">Menu</span></a>
-          <a href="#" class="chip"><i class="fa-solid fa-champagne-glasses"></i><span data-i18n="events">Events</span></a>
+          <a href="./menu.html" class="chip"><i class="fa-solid fa-mug-hot"></i><span data-i18n="menu">Menu</span></a>
+          <a href="./events.html" class="chip"><i class="fa-solid fa-champagne-glasses"></i><span data-i18n="events">Events</span></a>
           <a href="./book.html" class="chip"><i class="fa-regular fa-calendar-check"></i><span data-i18n="book">Book</span></a>
         </div>
       </div>
     </header>
 
     <div class="flex items-center justify-center gap-3 sm:gap-5 m-1.5 mt-2">
-      <svg viewBox="0 0 220 56" class="h-10 w-18.75 shrink-0 drop-shadow-sm sm:h-11 sm:w-40 md:w-48" aria-label="علم إيطاليا" role="img">
-        <defs>
-          <linearGradient id="greenGradR" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#006837" />
-            <stop offset="50%" stop-color="#009246" />
-            <stop offset="100%" stop-color="#005a2f" />
-          </linearGradient>
-          <linearGradient id="whiteGradR" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#e5e7eb" />
-            <stop offset="50%" stop-color="#ffffff" />
-            <stop offset="100%" stop-color="#d1d5db" />
-          </linearGradient>
-          <linearGradient id="redGradR" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#991b1b" />
-            <stop offset="50%" stop-color="#ce2b37" />
-            <stop offset="100%" stop-color="#7f1d1d" />
-          </linearGradient>
-        </defs>
-        <path d="M0 10 C 35 2, 65 24, 110 12 C 155 0, 185 20, 220 8 L 220 20 C 185 32, 155 12, 110 24 C 65 36, 35 14, 0 22 Z" fill="url(#greenGradR)" />
-        <path d="M0 22 C 35 14, 65 36, 110 24 C 155 12, 185 32, 220 20 L 220 32 C 185 44, 155 24, 110 36 C 65 48, 35 26, 0 34 Z" fill="url(#whiteGradR)" />
-        <path d="M0 34 C 35 26, 65 48, 110 36 C 155 24, 185 44, 220 32 L 220 44 C 185 56, 155 36, 110 48 C 65 60, 35 38, 0 46 Z" fill="url(#redGradR)" />
-      </svg>
-
+      <span class="flag" data-flag="r"></span>
       <h2 class="shrink-0 text-center text-lg font-bold whitespace-nowrap sm:text-2xl" data-i18n="mostPopular">the most popular</h2>
-
-      <svg viewBox="0 0 220 56" class="h-10 w-[75px] shrink-0 drop-shadow-sm sm:h-11 sm:w-40 md:w-48" aria-label="علم إيطاليا" role="img">
-        <defs>
-          <linearGradient id="greenGradL" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#005a2f" />
-            <stop offset="50%" stop-color="#009246" />
-            <stop offset="100%" stop-color="#006837" />
-          </linearGradient>
-          <linearGradient id="whiteGradL" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#d1d5db" />
-            <stop offset="50%" stop-color="#ffffff" />
-            <stop offset="100%" stop-color="#e5e7eb" />
-          </linearGradient>
-          <linearGradient id="redGradL" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#7f1d1d" />
-            <stop offset="50%" stop-color="#ce2b37" />
-            <stop offset="100%" stop-color="#991b1b" />
-          </linearGradient>
-        </defs>
-        <path d="M0 8 C 35 20, 65 0, 110 12 C 155 24, 185 2, 220 10 L 220 22 C 185 14, 155 36, 110 24 C 65 12, 35 32, 0 20 Z" fill="url(#greenGradL)" />
-        <path d="M0 20 C 35 32, 65 12, 110 24 C 155 36, 185 14, 220 22 L 220 34 C 185 26, 155 48, 110 36 C 65 24, 35 44, 0 32 Z" fill="url(#whiteGradL)" />
-        <path d="M0 32 C 35 44, 65 24, 110 36 C 155 48, 185 26, 220 34 L 220 46 C 185 38, 155 60, 110 48 C 65 36, 35 56, 0 44 Z" fill="url(#redGradL)" />
-      </svg>
+      <span class="flag" data-flag="l"></span>
     </div>
 
     <!-- أشهر 4 منتجات -->
     <main class=""></main>
 
-    <footer class="relative w-full overflow-hidden bg-[#211108] py-7 px-3">
-      <div class="z-0 pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-[url('../images/footer2.jpg')] bg-cover bg-right-bottom bg-no-repeat opacity-45 w-full md:inset-y-0 md:right-0 md:left-auto md:h-full md:w-2/5 md:opacity-65 rounded-3xl"></div>
+    <footer id="site-footer"></footer>
 
-      <p class="relative z-10 text-2xl text-white">Dí piú</p>
-
-      <button class="relative z-10 m-0.5" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
-      <button class="relative z-10 m-0.5" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></button>
-      <button class="relative z-10 m-0.5" aria-label="Location"><i class="fa-solid fa-location-dot"></i></button>
-    </footer>
-
+    <script src="./js/config.js"></script>
     <script src="./js/i18n.js"></script>
     <script src="./js/ui.js"></script>
     <script src="./js/popularRender.js"></script>

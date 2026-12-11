@@ -20,10 +20,10 @@ const descEl = document.getElementById("product-desc");
 const oldPriceEl = document.getElementById("old-price");
 const newPriceEl = document.getElementById("new-price");
 const qtyValueEl = document.getElementById("qty-value");
-const cartCountEl = document.getElementById("cart-count");
 const feedbackEl = document.getElementById("cart-feedback");
 const prevBtn = document.getElementById("prev-img");
 const nextBtn = document.getElementById("next-img");
+const favBtn = document.getElementById("fav-btn");
 
 function getCart() {
   try {
@@ -34,10 +34,18 @@ function getCart() {
 }
 
 function updateCartBadge() {
-  const cart = getCart();
-  const totalItems = cart.reduce((sum, item) => sum + Number(item.qty || 1), 0);
-  if (cartCountEl) {
-    cartCountEl.textContent = totalItems;
+  UI.refreshBadges();
+}
+
+function paintFav() {
+  if (!favBtn) return;
+  const on = !!currentProduct && UI.Favs.has(category, currentProduct.id);
+  favBtn.classList.toggle("is-fav", on);
+  favBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  const icon = favBtn.querySelector("i");
+  if (icon) {
+    icon.classList.toggle("fa-solid", on);
+    icon.classList.toggle("fa-regular", !on);
   }
 }
 
@@ -54,7 +62,7 @@ function renderImage() {
 function renderProduct(product) {
   currentProduct = product;
 
-  const oldPrice = Number(product.Price) || 0;
+  const oldPrice = Number(product.Price || product.price) || 0;
   const newPrice = oldPrice / 100;
 
   imagesList = Array.isArray(product.images) && product.images.length ? product.images : [product.imgUrl];
@@ -67,6 +75,8 @@ function renderProduct(product) {
   if (descEl) descEl.textContent = i18n.pick(product, "descreption") || product.description || "";
   if (oldPriceEl) oldPriceEl.textContent = `${oldPrice.toLocaleString()} ${i18n.t("old")}`;
   if (newPriceEl) newPriceEl.textContent = `${newPrice.toLocaleString()} ${i18n.t("new")}`;
+
+  paintFav();
 }
 
 function extractList(parsedData) {
@@ -187,14 +197,12 @@ if (qtyPlusBtn) {
   });
 }
 
-const favBtn = document.getElementById("fav-btn");
+// زر المفضلة (محفوظ فعلياً)
 if (favBtn) {
   favBtn.addEventListener("click", function () {
-    const icon = favBtn.querySelector("i");
-    if (!icon) return;
-    icon.classList.toggle("fa-regular");
-    icon.classList.toggle("fa-solid");
-    icon.classList.toggle("text-[#e07a5f]");
+    if (!currentProduct) return;
+    UI.Favs.toggle(currentProduct, category);
+    paintFav();
   });
 }
 
@@ -203,6 +211,7 @@ if (addToCartBtn) {
   addToCartBtn.addEventListener("click", function () {
     if (!currentProduct) return;
 
+    const priceValue = Number(currentProduct.Price || currentProduct.price) || 0;
     const cart = getCart();
     const existingIndex = cart.findIndex((item) => String(item.id) === String(currentProduct.id) && item.category === category);
 
@@ -214,8 +223,8 @@ if (addToCartBtn) {
         category: category,
         name: currentProduct.name,
         name_ar: currentProduct.name_ar || "",
-        oldPrice: Number(currentProduct.Price) || 0,
-        newPrice: (Number(currentProduct.Price) || 0) / 100,
+        oldPrice: priceValue,
+        newPrice: priceValue / 100,
         imgUrl: imagesList[0],
         qty: quantity,
       });

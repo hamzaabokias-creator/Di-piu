@@ -4,10 +4,11 @@
 
   const dict = {
     en: {
-      // الرئيسية
       menu: "Menu",
       events: "Events",
       book: "Book",
+      favorites: "Favorites",
+      cart: "Cart",
       heroLine1: "A little taste of Italy.",
       heroLine2a: "A little",
       heroMore: "more",
@@ -15,12 +16,9 @@
       hours: "8am → 12am",
       mostPopular: "the most popular",
 
-      // تنقل
       backMenu: "Menu",
       backHome: "Home",
-      cart: "Cart",
 
-      // المنيو والمنتج
       menuTitle: "Dí piú MENU",
       categories: "the category ....",
       addToOrder: "Add to order",
@@ -28,8 +26,12 @@
       old: "S.Y old",
       new: "S.Y new",
       noItems: "No items in this category.",
+      priceNew: "New",
+      priceOld: "Old",
+      sy: "S.Y",
+      addFav: "Add to favorites",
+      removeFav: "Remove from favorites",
 
-      // السلة
       cartTitle: "Dí piú CART",
       items: "items",
       total: "Total",
@@ -43,7 +45,6 @@
       remove: "Remove",
       confirmClear: "Clear all items from your cart?",
 
-      // الحجز
       bookTitle: "Dí piú BOOKING",
       bookSub: "Open daily 8am → 12am",
       bookName: "Your name",
@@ -59,11 +60,30 @@
       errTime: "Please choose a time.",
       errHours: "We are open from 8am to 12am.",
       errPast: "This time has already passed.",
+
+      favTitle: "Dí piú FAVORITES",
+      favEmptyTitle: "No favorites yet",
+      favEmptyText: "Tap the heart on any drink to save it here.",
+
+      eventsTitle: "Dí piú EVENTS",
+      eventsEmptyTitle: "No events right now",
+      eventsEmptyText: "We're planning something special. Check back soon!",
+
+      openMenu: "Open menu",
+      close: "Close",
+      drawerNav: "Explore",
+      drawerContact: "Contact us",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      ourLocation: "Our location",
+      openInMaps: "Open in Maps",
     },
     ar: {
       menu: "القائمة",
       events: "الفعاليات",
       book: "احجز",
+      favorites: "المفضلة",
+      cart: "السلة",
       heroLine1: "لمحة صغيرة من إيطاليا.",
       heroLine2a: "ولمسة",
       heroMore: "أكثر",
@@ -73,7 +93,6 @@
 
       backMenu: "القائمة",
       backHome: "الرئيسية",
-      cart: "السلة",
 
       menuTitle: "قائمة Dí piú",
       categories: "الأصناف ....",
@@ -82,6 +101,11 @@
       old: "ل.س قديم",
       new: "ل.س جديد",
       noItems: "ما في منتجات بهالصنف.",
+      priceNew: "جديد",
+      priceOld: "قديم",
+      sy: "ل.س",
+      addFav: "أضف للمفضلة",
+      removeFav: "احذف من المفضلة",
 
       cartTitle: "سلة Dí piú",
       items: "منتجات",
@@ -111,6 +135,23 @@
       errTime: "اختر الساعة.",
       errHours: "دوامنا من 8 صباحاً حتى 12 منتصف الليل.",
       errPast: "هالوقت مضى.",
+
+      favTitle: "مفضلة Dí piú",
+      favEmptyTitle: "ما في مفضلة لسا",
+      favEmptyText: "اضغط على القلب بأي مشروب لتحفظه هون.",
+
+      eventsTitle: "فعاليات Dí piú",
+      eventsEmptyTitle: "ما في فعاليات حالياً",
+      eventsEmptyText: "عم نجهّز شي مميز. ترقّبونا قريباً!",
+
+      openMenu: "فتح القائمة",
+      close: "إغلاق",
+      drawerNav: "استكشف",
+      drawerContact: "تواصل معنا",
+      whatsapp: "واتس اب",
+      messenger: "ماسنجر",
+      ourLocation: "موقعنا",
+      openInMaps: "افتح بالخرائط",
     },
   };
 
@@ -149,6 +190,10 @@
 
     document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
       el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
+    });
+
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+      el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
     });
 
     const toggle = document.getElementById("lang-toggle");

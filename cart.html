@@ -20,6 +20,9 @@
             <button id="lang-toggle" type="button" class="pill-btn">
               <i class="fa-solid fa-globe"></i><span id="lang-label">العربية</span>
             </button>
+            <button type="button" class="pill-btn pill-btn--icon" data-open-drawer data-i18n-aria="openMenu" aria-label="Menu">
+              <i class="fa-solid fa-bars"></i>
+            </button>
           </div>
         </div>
 
@@ -48,7 +51,6 @@
           <span id="total-new" class="font-bold text-[#9c4a1a]"></span>
         </div>
 
-        <!-- اختيار الطاولة -->
         <div style="margin-top:1.25rem">
           <p class="font-bold"><i class="fa-solid fa-chair"></i> <span data-i18n="chooseTable">Choose your table</span></p>
           <div id="table-grid" class="table-grid" style="margin-top:.6rem"></div>
@@ -65,10 +67,7 @@
       </div>
     </main>
 
-    <footer class="page-footer">
-      <p class="page-footer__brand">Dí piú</p>
-      <p class="page-footer__sub">Café &amp; Lounge</p>
-    </footer>
+    <footer id="site-footer"></footer>
 
     <script src="js/config.js"></script>
     <script src="js/i18n.js"></script>
